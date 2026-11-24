@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8MG2YZHDR5"></script>
+  <script defer src="analytics.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hera's Glam | Premium Beauty Salon, Bridal Makeup & Skin Care</title>
@@ -311,16 +313,6 @@
             </div>
         </div>
     </footer>
-<script>
-document.addEventListener("click", function (event) {
-  const link = event.target.closest("a[href]");
-  if (!link || typeof window.gtag !== "function") return;
-  const host = link.hostname.replace(/^www\./, "");
-  if (host === "maps.app.goo.gl" || host === "maps.google.com" ||
-      (host === "google.com" && link.pathname.startsWith("/maps"))) {
-    window.gtag("event", "google_maps_click", { map_location: link.href.split("?")[0] });
-  }
-}, true);
-</script>
+
 </body>
 </html>
