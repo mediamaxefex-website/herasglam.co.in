@@ -511,13 +511,16 @@ ul.clean-list i {
 @media (max-width: 1080px) {
     .hero-grid,
     .split-grid,
-    .contact-grid,
     .footer-grid,
     .cards-grid,
     .services-grid,
     .gallery-grid,
     .feature-banner {
         grid-template-columns: 1fr;
+    }
+
+    .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -581,3 +584,94 @@ body{background:linear-gradient(135deg,#fffaf2 0%,#fff4f6 48%,#fffdf9 100%);font
 @media(min-width:1081px){.hero-grid,.split-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.section{padding:clamp(36px,4vw,68px) 0}}
 @media(max-width:1080px){.editorial-grid,.gallery-grid,.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-grid,.split-grid{align-items:start}}
 @media(max-width:640px){.container{width:calc(100% - 28px)}.editorial-grid,.gallery-grid,.services-grid{grid-template-columns:1fr}.hero-title{font-size:2.7rem}.hero-title span{letter-spacing:.15em}.section-head{display:block}.section-head .section-copy{margin-top:12px}.hero-media,.media-frame{aspect-ratio:4/3}.site-header{position:relative}.brand{max-width:100%}.nav{gap:10px 14px}.nav a{font-size:.75rem}.price-table{min-width:480px}}
+
+/* Bridal and salon imagery */
+.gallery-card picture {
+    display: block;
+    height: 100%;
+}
+
+.bridal-hero img {
+    object-position: center 10%;
+}
+
+.editorial-card img {
+    height: auto;
+    object-position: center 25%;
+}
+
+.ai-card img {
+    aspect-ratio: 1;
+    object-position: center;
+}
+
+.ai-card .editorial-copy {
+    padding: clamp(14px, 2vw, 24px);
+}
+
+.ai-card a:focus-visible,
+.bridal-group a:focus-visible {
+    outline: 2px solid var(--accent-deep);
+    outline-offset: 3px;
+}
+
+.illustrated-media {
+    min-width: 0;
+    margin: 0;
+}
+
+.image-note {
+    padding-top: 6px;
+    color: var(--muted);
+    font-size: .82rem;
+}
+
+.bridal-group + .bridal-group {
+    margin-top: clamp(24px, 4vw, 56px);
+}
+
+.bridal-group h3 {
+    margin-bottom: 12px;
+    font: 700 clamp(1.5rem, 2.4vw, 2.2rem)/1.2 "Cormorant Garamond", serif;
+}
+
+.bridal-group .micro-link {
+    margin-top: 16px;
+}
+
+.bridal-portrait img {
+    aspect-ratio: 2 / 3;
+}
+
+.bridal-group[id],
+[id^="service-"][id$="-bridal"] {
+    scroll-margin-top: 110px;
+}
+
+.ai-grid,
+.bridal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 901px) {
+    .ai-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .bridal-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1280px) {
+    .ai-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 399px) {
+    .ai-grid,
+    .bridal-grid {
+        grid-template-columns: 1fr;
+    }
+}
