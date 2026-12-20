@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Book ladies’ salon and bridal makeup services at Hera’s Glam Makeup Studio.">
+<title>Hera’s Glam | Book a visit</title>
+<style>
+:root{color-scheme:light;--ink:#301a24;--muted:#6d525c;--rose:#833851;--paper:#fffaf7;--line:#e6d0d7}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}header,main,footer{max-width:1180px;margin:auto;padding:24px clamp(18px,5vw,64px)}header{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.brand{font:700 clamp(21px,4vw,30px) Georgia;letter-spacing:.06em}.brand small{display:block;text-align:center;font:600 11px system-ui;letter-spacing:.25em;margin-top:4px}nav{display:flex;gap:6px}button{cursor:pointer;font:inherit;border:1px solid var(--rose);border-radius:8px;background:var(--rose);color:white;padding:10px 16px}button.secondary{background:transparent;color:var(--rose)}button[aria-current=true]{background:var(--rose);color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b78442;outline-offset:3px}
+.hero{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid var(--line);border-radius:25px;background:white}.intro{padding:clamp(28px,6vw,74px) clamp(24px,5vw,56px);background:radial-gradient(ellipse at bottom left,#edc3c9,transparent 74%),linear-gradient(130deg,#fbe6ea,#fff2db)}.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:13px;font-weight:700;color:#704925}h1,h2,h3{font-family:Georgia,serif;line-height:1.1;margin:0 0 16px}h1{font-size:clamp(46px,7vw,85px);letter-spacing:-.055em;font-weight:400}h2{font-size:32px}h3{font-size:22px}.intro p{max-width:34ch}.locations{margin-top:42px;font-weight:650}.form-wrap{padding:clamp(24px,5vw,52px)}.hint,footer{color:var(--muted)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wide{grid-column:1/-1}label{display:grid;gap:5px;font-size:14px;font-weight:650}input,select{min-width:0;width:100%;font:inherit;padding:10px;background:white;color:var(--ink);border:1px solid var(--line);border-radius:8px}form button{margin-top:18px;width:100%}.whatsapp-link{display:block;margin-top:12px;text-align:center;background:#17633f;color:white;border-radius:8px;padding:10px 16px;text-decoration:none}.branch-chats{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:18px}.branch-chats a{color:var(--rose);font-weight:650}.status{min-height:1.5em;color:var(--rose);margin-bottom:0}.services{margin-top:38px}.cards,.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card,.request,.filters{border:1px solid var(--line);border-radius:14px;padding:20px;background:white}.card p{margin:0 0 14px}.stats strong{font-size:30px;display:block}.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.request{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}.request p{margin:5px 0}.request label{flex:0 0 150px}.notice{padding:12px 16px;background:#f8e9ed;border-radius:8px;color:#593241}.request h3{margin-bottom:6px}[hidden]{display:none!important}@media(max-width:740px){.hero{grid-template-columns:1fr}.locations{margin-top:22px}.cards{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}}@media(max-width:400px){.form-grid{grid-template-columns:1fr}.request{align-items:stretch;flex-direction:column}.request label{flex:auto}.card{padding:12px}}
+.menu-group{padding:16px 20px;border:1px solid var(--line);border-radius:14px;margin:12px 0;background:white}.menu-group summary{cursor:pointer;font-weight:700}.menu-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;border-top:1px solid var(--line);padding:12px 0}.menu-row:first-of-type{margin-top:12px}.menu-row a{color:var(--rose);font-weight:650}.menu-row .hint{font-size:14px}@media(max-width:520px){.menu-row{grid-template-columns:1fr auto}.menu-row .hint{grid-row:2}.menu-row button,.menu-row a{grid-column:2;grid-row:1 / span 2}.menu-group{padding:12px}}
+.brand{font-size:clamp(26px,5vw,38px)}
+.brand small{font-size:12px}
+footer{display:grid;justify-items:start;gap:8px}
+footer a{color:var(--rose);text-decoration:underline;text-underline-offset:.18em}
+footer a:focus-visible{outline:3px solid #b78442;outline-offset:3px}
+.footer-credit{font-size:.75rem;color:var(--muted)}
+.branch-chat{display:grid;gap:2px}
+.branch-chat .hint{font-size:.875rem;user-select:text}
+.whatsapp-fallback{margin-top:10px;font-size:.875rem}
+.whatsapp-fallback button{margin:6px 0 0}
+.whatsapp-fallback textarea{width:100%;margin-top:8px;font:inherit}
+.booking-fields{border:0;padding:0;margin:0;min-width:0}
+.service-picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.service-picker label:first-child{grid-column:1/-1}
+.service-picker button,.basket-items button{width:auto;margin:0}
+.basket{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper)}
+.basket p{margin:4px 0}
+.basket-items{list-style:none;margin:0;padding:0}
+.basket-items li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.basket-items button{grid-column:2;grid-row:1/span 2;padding:5px 9px;font-size:.875rem}
+.basket-items .hint{font-size:.875rem}
+.request-services{white-space:pre-line;overflow-wrap:anywhere}
+button:disabled{opacity:.65;cursor:default}
+</style>
+<header><div class="brand">HERA’S GLAM<small>MAKEUP STUDIO</small></div><nav aria-label="App views"><button type="button" class="secondary" id="booking-tab" aria-current="true">Book a visit</button><button type="button" class="secondary" id="staff-tab" aria-current="false">Staff dashboard</button></nav></header>
+<main>
+<section id="booking">
+<div class="hero"><div class="intro"><p class="eyebrow">Ladies’ Beauty Salon &amp; Makeup Studio</p><h1>Make time<br>for beauty.</h1><p>Plan your bridal look or book a little time for yourself at Hera’s Glam.</p><p class="locations">Changanacherry · Kumily</p>
+<div class="branch-chats" aria-label="Branch WhatsApp contacts">
+  <div class="branch-chat"><a id="chat-changanacherry" target="_top" rel="noreferrer">Changanacherry WhatsApp</a><span id="number-changanacherry" class="hint"></span></div>
+  <div class="branch-chat"><a id="chat-kumily" target="_top" rel="noreferrer">Kumily WhatsApp</a><span id="number-kumily" class="hint"></span></div>
+</div></div>
+<div class="form-wrap"><h2>Request an appointment</h2><p class="hint">Choose a preferred date and time.</p>
+<form id="booking-form"><fieldset class="booking-fields" id="booking-fields" aria-label="Appointment details"><div class="form-grid">
+<label>Branch<select name="branch" required><option value="">Select branch</option><option>Changanacherry</option><option>Kumily</option></select></label>
+<div class="service-picker wide">
+  <label>Find a service<input id="booking-service-search" type="search" placeholder="Try haircut, facial or nail art" autocomplete="off"></label>
+  <label>Select service<select id="service" aria-describedby="service-note"><option value="">Choose a service</option></select></label>
+  <button type="button" id="add-service" class="secondary" disabled>Add</button>
+</div>
+<div class="basket wide" aria-labelledby="basket-heading">
+  <strong id="basket-heading">Service basket</strong>
+  <ul class="basket-items" id="basket-items"></ul>
+  <p class="hint" id="basket-total" aria-live="polite"></p>
+</div>
+<label>Preferred date<input id="date" type="date" name="date" required></label>
+<label>Preferred time<input type="time" name="time" required></label>
+<label>Name<input name="name" required maxlength="80" autocomplete="name"></label>
+<label>Mobile number<input name="phone" type="tel" placeholder="10-digit mobile number" autocomplete="tel-national" pattern="[6-9][0-9]{9}" inputmode="numeric" required></label>
+</div><p class="hint" id="service-note">Rates marked + are starting prices. The branch will confirm availability and your final price.</p></fieldset>
+<button id="prepare-booking">Prepare WhatsApp request</button><a class="whatsapp-link" id="booking-whatsapp" target="_top" rel="noreferrer" hidden>Open WhatsApp</a>
+<div class="whatsapp-fallback" id="whatsapp-fallback" hidden>
+  <span id="whatsapp-copy-instructions"></span>
+  <button type="button" class="secondary" id="copy-booking">Copy booking message</button>
+  <textarea id="booking-message" aria-label="Booking message" rows="5" readonly hidden></textarea>
+  <div id="copy-feedback" role="status"></div>
+</div>
+<p class="status" id="feedback" role="status"></p></form></div></div>
+<section class="services">
+<h2>Ladies’ Salon Services &amp; Prices</h2>
+<div class="filters"><label>Find a service<input id="service-search" type="search" placeholder="Try nail art, facial or bridal"></label><label>Category<select id="service-category"><option value="">All categories</option></select></label></div>
+<p class="hint">Confirm your final rate and service availability with the selected branch. <a id="view-basket" href="#basket-heading">View basket</a></p>
+<div id="services"></div></section>
+</section>
+<section id="staff-login" class="form-wrap card" hidden>
+<h2 id="staff-login-heading">Staff sign in</h2>
+<form id="staff-auth"><div class="form-grid">
+<label id="staff-email-label">Email<input id="staff-email" type="email" autocomplete="username" required></label>
+<label>Password<input id="staff-password" type="password" autocomplete="current-password" required></label>
+</div><button id="staff-auth-button">Sign in</button></form>
+<button type="button" class="secondary" id="staff-reset" style="margin-top:12px">Forgot password</button>
+<p id="staff-auth-feedback" class="status" role="status"></p></section>
+<section id="staff" hidden><h1 style="font-size:clamp(36px,6vw,62px)">Appointments</h1><button id="staff-signout" type="button" class="secondary">Sign out</button>
+<div class="stats" id="stats"></div>
+<div class="filters"><label>Search<input id="search" type="search" placeholder="Name, service or mobile"></label><label>Branch<select id="branch-filter"><option value="">All branches</option><option>Changanacherry</option><option>Kumily</option></select></label><label>Status<select id="status-filter"><option value="">All statuses</option></select></label></div>
+<div id="requests"></div><p id="dashboard-feedback" role="status"></p>
+<details class="menu-group"><summary>Edit services &amp; prices</summary>
+<p class="hint">Saved rates and availability apply to the selected branch.</p>
+<form id="price-form"><div class="form-grid">
+<label>Branch<select id="edit-branch" required><option>Changanacherry</option><option>Kumily</option></select></label>
+<label>Service<select id="edit-service" required></select></label>
+<label>Rate in ₹<input id="edit-rate" pattern="[0-9]+[+]?" maxlength="10" placeholder="Leave blank for enquiry"></label>
+<label>Availability<select id="edit-availability"><option value="show">Show in menu</option><option value="hide">Hide from menu</option></select></label>
+</div><button>Save branch price</button><p role="status" id="price-feedback"></p></form></details></section>
+</main>
+<footer>
+  <a href="https://herasglam.co.in/" target="_blank" rel="noopener noreferrer" aria-label="Hera’s Glam official website, Herasglam.co.in"><span aria-hidden="true">🌐</span> Herasglam.co.in</a>
+  <a class="footer-credit" href="https://maxefex.in/" target="_blank" rel="noopener noreferrer">Powered by Max Efex Graphics</a>
+</footer>
+<script>
+const publishedMenu = [
+  ['Skin care & facials', [
+    ['Diamond Facial', 2000], ['Gold Facial', 1800], ['Skin Lightening Facial', 1800],
+    ['Pearl Facial', 1600], ['Silver Facial', 1600], ['Skin Whitening Facial', 1600], ['Anti-tan Facial', 1600],
+    ['Aroma Facial', 1500], ['De-pigmentation Facial', 1500], ['De-hydration Facial', 1300],
+    ['Acne Facial', 1200], ['Fruit Facial', 1100], ['Veg Peel', 1000], ['Regular Facial', '800+'],
+    ['Herbal Facial', '1000+'], ['Vitamin C Facial', '1499+'], ['Charcoal Facial', '1200+'], ['Sensitive Skin Facial', '1500+'], ['Express Facial', '800+']
+  ]],
+  ['Hydra & premium facials', [
+    ['Hydra Spa Facial', 4000], ['Hydra Facial', 3000], ['Spa Cleanup', 3000], ['Shehnaz Diamond', 2800],
+    ['Shehnaz Gold', 2500], ['O2 Facial', 2500], ['Spa Facial', 2500], ['Shehnaz Silver', 2200],
+    ['Shehnaz Pearl', 2000], ['Shehnaz Fruit', 1500], ['Peeling / Mask Add-on', 500]
+  ]],
+  ['Waxing & hair removal', [
+    ['Full Body Wax — Rica', 3500], ['Full Body Wax — Ordinary', 3000],
+    ['Full Leg Wax — Rica', 800], ['Full Leg Wax — Ordinary', 400],
+    ['Half Leg Wax — Rica', 400], ['Half Leg Wax — Ordinary', 200],
+    ['Full Hand Wax — Rica', 500], ['Full Hand Wax — Ordinary', 600],
+    ['Back Wax — Ordinary', 600], ['Stomach Wax — Ordinary', 500],
+    ['Underarm Wax — Ordinary', 250], ['Upper Lip / Chin Wax — Rica', 150],
+    ['Half Arm Wax', '349+'], ['Face Wax', '400+'], ['Bikini Wax', '1800+'], ['Underarm Wax — Rica', '300+'], ['Sideburn Wax', '69+'],
+    ['Upper Lip Wax', '49+'], ['Chin Wax', '59+'], ['Back Wax — Rica', '700+'], ['Brazilian Wax', '2000+'], ['Sugaring', '500+']
+  ]],
+  ['Cleanup, bleach & detan', [
+    ['Diamond Cleanup', 700], ['Aroma Cleanup', 650], ['Gold Cleanup', 650], ['Silver Cleanup', 650],
+    ['Whitening Cleanup', 600], ['Ordinary Cleanup', 500], ['Aroma Bleach', 400],
+    ['Oxi Bleach', 350], ['Protein Bleach', 350], ['Face Tan Pack', 300], ['Blouse Portion Tan Pack', 300],
+    ['Hand Detan', '799+'], ['Leg Detan', '1499+'], ['Back Detan', '700+'], ['Neck Detan', '350+'], ['Full Body Detan', '3999+'],
+    ['Face Bleach', '149+'], ['Hand & Leg Bleach', '899+'], ['Herbal Cleanup', '500+'], ['Blackhead & Whitehead Removal', '450+']
+  ]],
+  ['Haircuts & styling', [
+    ['Hair Cutting', '199+'], ['Kids’ Haircut', '199+'], ['Fringe Trim', '200+'], ['Hair Wash & Blow Dry', '600+'],
+    ['Ironing', '699+'], ['Curls & Waves', '800+'], ['Updo / Hair Bun', '800+'], ['Braiding', '350+'], ['Occasion Hairstyling', '1499+'],
+    ['Hair Trim', '200+'], ['U-Cut / V-Cut', '299+'], ['Layer Cut', '499+'], ['Step Cut', '500+'], ['Feather Cut', '600+'], ['Bob Cut', '249+'],
+    ['Hair Wash', '250+'], ['Bouncy Blow Dry', '600+'], ['Traditional Kerala Hairstyling', '800+'], ['Hair Extension Styling', '1000+']
+  ]],
+  ['Hair colour & treatments', [
+    ['Root Touch-up', '900+'], ['Global Hair Colour', '2999+'], ['Highlights', '299+'], ['Lowlights', '1800+'], ['Balayage', '1999+'], ['Ombré', '2500+'],
+    ['Hair Gloss / Toner', '1200+'], ['Hair Spa', '999+'], ['Scalp Care', '1000+'], ['Deep Conditioning', '700+'],
+    ['Keratin Treatment', '4000+'], ['Hair Botox', '4999+'], ['Smoothening', '3499+'], ['Rebonding / Straightening', '3500+'],
+    ['Grey Coverage', '599+'], ['Fashion Hair Colour', '1800+'], ['Henna Hair Colour', '599+'], ['Hot Oil Hair Treatment', '599+'],
+    ['Anti-Dandruff Hair Spa', '1299+'], ['Hair Repair Treatment', '1000+'], ['Perming', '3000+'], ['Hair Extensions', '2000+']
+  ]],
+  ['Manicure, pedicure & nails', [
+    ['Manicure', '399+'], ['Pedicure', '799+'], ['Spa Manicure', '650+'], ['Spa Pedicure', '999+'], ['French Manicure', '800+'],
+    ['Nail Shaping & Polish', '250+'], ['Gel Polish', '800+'], ['Gel Polish Removal', '400+'], ['Nail Art', '100+'],
+    ['Gel Nail Extensions', '2300+'], ['Acrylic Nail Extensions', '2400+'], ['Extension Refill', '1500+'], ['Extension Removal', '600+'], ['Nail Repair', '250+'],
+    ['French Pedicure', '1000+'], ['Express Manicure', '350+'], ['Express Pedicure', '650+'], ['Paraffin Manicure', '850+'],
+    ['Paraffin Pedicure', '1100+'], ['Cuticle Care', '250+'], ['Chrome Nail Art', '150+'], ['Press-On Nails', '900+']
+  ]],
+  ['Brows, lashes & piercing', [
+    ['Eyebrow Threading', '49+'], ['Upper Lip Threading', '19+'], ['Chin Threading', '19+'], ['Forehead Threading', '19+'],
+    ['Full Face Threading', '199+'], ['Brow Tint', '900+'], ['Brow Lamination', '1800+'], ['Lash Lift & Tint', '2500+'],
+    ['Lash Extensions', '2600+'], ['False Lash Application', '350+'], ['Ear Piercing', '250'], ['Nose Piercing', '150'], ['Earlobe Repair', '1000'],
+    ['Sideburn Threading', '49+'], ['Neck Threading', '80+'], ['Brow Shaping', '49+'], ['Lash Refill', '1500+'], ['Lash Extension Removal', '700+']
+  ]],
+  ['Bridal & occasion makeup', [
+    ['Christian Bridal Makeup', '15000+'], ['Hindu Bridal Makeup', '15000+'], ['Muslim Bridal Makeup', '15000+'],
+    ['Bridal Trial', '2000+'], ['Engagement Makeup', '9999+'], ['Reception Makeup', '9000+'], ['Mehndi / Haldi Makeup', '5000+'],
+    ['Party Makeup', '2500+'], ['Guest Makeup', '2200+'], ['HD Makeup', '15000+'], ['Airbrush Makeup', '20000+'], ['Lip Makeup', '300+'],
+    ['Saree Draping', '499+'], ['Saree Pre-pleating', '500+'], ['Dupatta Setting', '350+'], ['Bridal Hairstyling', '2000+'],
+    ['Natural Makeup', '1999+'], ['Photography Makeup', '3000+'], ['Maternity Photoshoot Makeup', '3000+'], ['School & Stage Makeup', '1500+'],
+    ['Dance Makeup', '2000+'], ['Kerala Kasavu Saree Draping', '700+'], ['Bridal Veil Setting', '500+'], ['Bridal Jewellery Setting', '500+'],
+    ['Bridal Mehndi', '3500+'], ['Guest Mehndi', '200+']
+  ]],
+  ['Body care & finishing', [
+    ['Body Scrub', '1200+'], ['Body Polishing', '2500+'], ['Hand & Foot Care', '999+'], ['Heel Care', '700+'], ['Mehndi / Henna Design', '200+'],
+    ['Body Pack', '1200+'], ['Back Cleanup', '750+'], ['Hand & Foot Scrub', '600+'], ['Foot Soak', '300+'], ['Wart Removal', '25']
+  ]]
+];
+
+const branchContacts = {
+  Changanacherry: '918921225353',
+  Kumily: '918943467237'
+};
+
+</script>
+<script>
+const apiOrigin = 'https://iqkffojabylanvoxhboh.supabase.co';
+const apiKey = 'sb_publishable_bRQqd_bYxN8mYPP9FPtBBA_dweI785I';
+let staffToken = '';
+
+async function salonApi(path, options = {}) {
+  const {method = 'GET', body, staff = false, prefer} = options;
+  const headers = {apikey: apiKey, 'Content-Type': 'application/json'};
+  if (staff) headers.Authorization = 'Bearer ' + staffToken;
+  if (prefer) headers.Prefer = prefer;
+  const response = await fetch(apiOrigin + path, {method, headers, body: body && JSON.stringify(body)});
+  if (!response.ok) throw new Error('Request failed (' + response.status + ')');
+  const payload = await response.text();
+  return payload ? JSON.parse(payload) : null;
+}
+
+async function checkStaff() {
+  const staff = await salonApi('/rest/v1/salon_staff?select=user_id&limit=1', {staff:true});
+  if (!staff.length) {
+    staffToken = '';
+    throw new Error('Staff access is required.');
+  }
+}
+
+</script>
+<script>
+const byId = id => document.getElementById(id);
+const form = byId('booking-form');
+const statuses = ['Pending', 'Confirmed', 'Completed', 'Cancelled'];
+const indiaDate = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Kolkata'});
+let requests = [];
+let setupPassword = false;
+
+function element(tag, content, className) {
+  const node = document.createElement(tag);
+  if (content) node.textContent = content;
+  if (className) node.className = className;
+  return node;
+}
+
+function setView(staff) {
+  byId('booking').hidden = staff;
+  byId('staff').hidden = !staff || !staffToken || setupPassword;
+  byId('staff-login').hidden = !staff || Boolean(staffToken && !setupPassword);
+  byId('booking-tab').setAttribute('aria-current', String(!staff));
+  byId('staff-tab').setAttribute('aria-current', String(staff));
+  if (staff && staffToken && !setupPassword) render();
+}
+
+async function loadStaffRequests() {
+  requests = await salonApi('/rest/v1/salon_requests?select=id,branch,service,date,time,name,phone,status&order=created_at.desc', {staff:true});
+}
+function render() {
+  byId('stats').replaceChildren(...statuses.slice(0,3).map(status => {
+    const card = element('div', '', 'card');
+    card.append(element('strong', String(requests.filter(item => item.status === status).length)), status);
+    return card;
+  }));
+  const search = byId('search').value.trim().toLowerCase();
+  const branch = byId('branch-filter').value;
+  const status = byId('status-filter').value;
+  const visible = requests.filter(item =>
+    (!branch || item.branch === branch) &&
+    (!status || item.status === status) &&
+    [item.name, item.phone, item.service].some(value => value.toLowerCase().includes(search))
+  ).sort((a,b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+  byId('requests').replaceChildren(...visible.map(item => {
+    const card = element('article', '', 'request');
+    const details = element('div');
+    const when = new Date(item.date + 'T' + item.time + '+05:30');
+    const formatted = appointmentDate.format(when);
+  details.append(element('h3', item.name), element('p', item.service, 'request-services'), element('p', item.branch),
+      element('p', formatted + ' · ' + item.phone, 'hint'));
+    const label = element('label', 'Status');
+    const select = element('select');
+    select.setAttribute('aria-label', 'Status for ' + item.name);
+    statuses.forEach(value => select.add(new Option(value, value, false, item.status === value)));
+    select.addEventListener('change', async () => {
+      const nextStatus = select.value;
+      select.disabled = true;
+      try {
+        const result = await salonApi('/rest/v1/salon_requests?id=eq.' + encodeURIComponent(item.id), {
+          method:'PATCH', body:{status:nextStatus}, staff:true, prefer:'return=representation'
+        });
+        if (!result.length) throw new Error('Request unavailable.');
+        item.status = nextStatus;
+      } catch {
+        select.disabled = false;
+        select.value = item.status;
+        byId('dashboard-feedback').textContent = 'Could not update this request. Please sign in again and retry.';
+        return;
+      }
+      render();
+      byId('dashboard-feedback').textContent = 'Appointment updated to ' + nextStatus.toLowerCase() + '.';
+    });
+    label.append(select);
+    card.append(details,label);
+    return card;
+  }));
+  if (!visible.length) byId('requests').append(element('p', 'No matching appointments.', 'hint'));
+}
+
+const edits = Object.create(null);
+async function loadPrices() {
+  const rates = await salonApi('/rest/v1/salon_prices?select=branch,service,rate,hidden&limit=1000');
+  for (const {branch,service,rate,hidden} of rates) {
+    edits[branch] ??= Object.create(null);
+    edits[branch][service] = {rate,hidden};
+  }
+}
+const allServices = new Map(publishedMenu.flatMap(([, entries]) => entries));
+const basket = new Set();
+const servicePicker = byId('service');
+const pickerSearch = byId('booking-service-search');
+const addServiceButton = byId('add-service');
+const rupees = new Intl.NumberFormat('en-IN');
+let submitting = false;
+
+function serviceDetails(branch, name, baseRate) {
+  const edit = edits[branch]?.[name];
+  return {rate: String((edit ? edit.rate : baseRate) ?? ''), hidden: edit?.hidden ?? false};
+}
+
+function bookingServiceDetails(name) {
+  return serviceDetails(form.elements.branch.value || 'Changanacherry', name, allServices.get(name));
+}
+
+function formatRate(rate, name) {
+  if (!rate) return 'Enquire for price';
+  const amount = '₹' + rupees.format(parseInt(rate, 10)) + (rate.endsWith('+') ? '+' : '');
+  return name === 'Wart Removal' ? amount + ' per wart' : amount;
+}
+
+function searchKey(value) {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function applyPriceEditor() {
+  const name = byId('edit-service').value;
+  const branch = byId('edit-branch').value;
+  const {rate, hidden} = serviceDetails(branch, name, allServices.get(name));
+  byId('edit-rate').value = rate;
+  byId('edit-availability').value = hidden ? 'hide' : 'show';
+}
+
+function updateAddButton() {
+  addServiceButton.disabled = !servicePicker.value || basket.has(servicePicker.value);
+}
+
+function drawPicker() {
+  const search = searchKey(pickerSearch.value);
+  const selected = servicePicker.value;
+  const groups = [];
+  const matches = [];
+  for (const [category, entries] of publishedMenu) {
+    const group = element('optgroup');
+    group.label = category;
+    const categoryMatches = searchKey(category).includes(search);
+    for (const [name] of entries) {
+      const {rate, hidden} = bookingServiceDetails(name);
+      if (hidden || (!categoryMatches && !searchKey(name).includes(search))) continue;
+      group.append(new Option(name + ' · ' + formatRate(rate, name), name));
+      matches.push(name);
+    }
+    if (group.childElementCount) groups.push(group);
+  }
+  const label = matches.length ? 'Choose a service' : 'No matching services';
+  servicePicker.replaceChildren(new Option(label, ''), ...groups);
+  servicePicker.value = matches.includes(selected) ? selected : (search ? matches[0] ?? '' : '');
+  updateAddButton();
+}
+
+function drawBasket() {
+  const items = byId('basket-items');
+  let total = 0;
+  let hasStartingRate = false;
+  let hasUnpriced = false;
+  items.replaceChildren();
+  for (const name of basket) {
+    const {rate} = bookingServiceDetails(name);
+    const row = element('li');
+    const remove = element('button', 'Remove', 'secondary');
+    remove.type = 'button';
+    remove.setAttribute('aria-label', 'Remove ' + name);
+    remove.onclick = () => {
+      basket.delete(name);
+      resetPreparedBooking();
+      drawBasket();
+      const next = items.querySelector('button') || pickerSearch;
+      next.focus();
+    };
+    row.append(element('strong', name), element('span', formatRate(rate, name), 'hint'), remove);
+    items.append(row);
+    total += parseInt(rate, 10) || 0;
+    hasStartingRate ||= rate.endsWith('+') || (Boolean(rate) && name === 'Wart Removal');
+    hasUnpriced ||= !rate;
+  }
+  const count = basket.size;
+  const summary = count ? count + (count === 1 ? ' service' : ' services') : 'Add the services you’d like to book.';
+  const amount = total ? ' · ' + (hasStartingRate ? 'From ' : 'Subtotal ') + '₹' + rupees.format(total) : '';
+  byId('basket-total').textContent = summary + amount + (hasUnpriced ? ' · Unlisted rates to confirm' : '');
+  byId('view-basket').textContent = count ? 'View basket (' + count + ')' : 'View basket';
+  for (const button of byId('services').querySelectorAll('[data-service-name]')) {
+    const added = basket.has(button.dataset.serviceName);
+    button.disabled = added;
+    button.textContent = added ? 'Added' : 'Add';
+  }
+  updateAddButton();
+}
+
+function addToBasket(name) {
+  if (submitting || !allServices.has(name) || basket.has(name) || bookingServiceDetails(name).hidden) return;
+  basket.add(name);
+  resetPreparedBooking();
+  drawBasket();
+}
+
+function drawMenu() {
+  const search = searchKey(byId('service-search').value);
+  const categoryFilter = byId('service-category').value;
+  const destination = byId('services');
+  const groups = [];
+  publishedMenu.forEach(([category, entries], index) => {
+    const group = element('details', '', 'menu-group');
+    group.append(element('summary', category));
+    group.open = Boolean(search || categoryFilter) || index === 0;
+    for (const [name] of entries) {
+      const {rate, hidden} = bookingServiceDetails(name);
+      if (hidden || (categoryFilter && category !== categoryFilter) || !searchKey(name).includes(search)) continue;
+      const row = element('div', '', 'menu-row');
+      const pick = element('button', 'Add', 'secondary');
+      pick.type = 'button';
+      pick.dataset.serviceName = name;
+      pick.setAttribute('aria-label', 'Add ' + name + ' to basket');
+      pick.onclick = () => addToBasket(name);
+      row.append(element('strong', name), element('span', formatRate(rate, name), 'hint'), pick);
+      group.append(row);
+    }
+    if (group.childElementCount > 1) groups.push(group);
+  });
+  destination.replaceChildren(...groups);
+  if (!groups.length) destination.append(element('p', 'No matching services.', 'hint'));
+  drawBasket();
+}
+
+function refreshBookingServices() {
+  const unavailable = [...basket].filter(name => bookingServiceDetails(name).hidden);
+  unavailable.forEach(name => basket.delete(name));
+  drawPicker();
+  drawMenu();
+  if (unavailable.length) {
+    resetPreparedBooking();
+    byId('feedback').textContent = 'Removed from basket · unavailable at this branch: ' + unavailable.join(', ');
+  }
+}
+
+publishedMenu.forEach(([category, entries]) => {
+  byId('service-category').add(new Option(category));
+  const optgroup = element('optgroup');
+  optgroup.label = category;
+  entries.forEach(([name]) => optgroup.append(new Option(name)));
+  byId('edit-service').append(optgroup);
+});
+form.elements.branch.addEventListener('change', refreshBookingServices);
+pickerSearch.addEventListener('input', drawPicker);
+pickerSearch.addEventListener('keydown', event => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    servicePicker.focus();
+  }
+});
+servicePicker.addEventListener('change', updateAddButton);
+addServiceButton.addEventListener('click', () => {
+  addToBasket(servicePicker.value);
+  pickerSearch.focus();
+});
+byId('service-search').addEventListener('input', drawMenu);
+byId('service-category').addEventListener('change', drawMenu);
+byId('edit-branch').addEventListener('change', applyPriceEditor);
+byId('edit-service').addEventListener('change', applyPriceEditor);
+byId('price-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const branch = byId('edit-branch').value;
+  const name = byId('edit-service').value;
+  const rate = byId('edit-rate').value.trim();
+  const hidden = byId('edit-availability').value === 'hide';
+  try {
+    await salonApi('/rest/v1/salon_prices?on_conflict=branch,service', {
+      method:'POST', body:{branch,service,rate,hidden}, staff:true, prefer:'resolution=merge-duplicates,return=minimal'
+    });
+  } catch {
+    byId('price-feedback').textContent = 'Could not save the price. Please sign in again and retry.';
+    return;
+  }
+  edits[branch] ??= Object.create(null);
+  edits[branch][name] = {rate,hidden};
+  refreshBookingServices();
+  byId('price-feedback').textContent = 'Saved for ' + branch + '.';
+});
+refreshBookingServices();
+applyPriceEditor();
+loadPrices().then(() => {refreshBookingServices(); applyPriceEditor();}).catch(() => {
+  byId('services').before(element('p', 'Live price updates are temporarily unavailable. Confirm rates with the salon.', 'notice'));
+});
+statuses.forEach(status => byId('status-filter').add(new Option(status)));
+byId('booking-tab').onclick = () => setView(false);
+byId('staff-tab').onclick = () => setView(true);
+const authFeedback = byId('staff-auth-feedback');
+const authForm = byId('staff-auth');
+const staffEmail = byId('staff-email');
+const staffPassword = byId('staff-password');
+const fragment = new URLSearchParams(location.hash.slice(1));
+if (['invite','recovery'].includes(fragment.get('type')) && fragment.get('access_token')) {
+  setupPassword = true;
+  staffToken = fragment.get('access_token');
+  history.replaceState(null, '', location.pathname + location.search);
+  byId('staff-login-heading').textContent = 'Set staff password';
+  staffEmail.required = false;
+  byId('staff-email-label').hidden = true;
+  byId('staff-reset').hidden = true;
+  staffPassword.minLength = 10;
+  staffPassword.autocomplete = 'new-password';
+  byId('staff-auth-button').textContent = 'Save password';
+  setView(true);
+}
+authForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = byId('staff-auth-button');
+  button.disabled = true;
+  authFeedback.textContent = '';
+  try {
+    if (setupPassword) {
+      await checkStaff();
+      await salonApi('/auth/v1/user', {method:'PUT', body:{password:staffPassword.value}, staff:true});
+      setupPassword = false;
+      staffEmail.required = true;
+      byId('staff-email-label').hidden = false;
+      byId('staff-reset').hidden = false;
+      byId('staff-login-heading').textContent = 'Staff sign in';
+      button.textContent = 'Sign in';
+      staffPassword.autocomplete = 'current-password';
+      staffPassword.removeAttribute('minlength');
+    } else {
+      const result = await salonApi('/auth/v1/token?grant_type=password', {
+        method:'POST', body:{email:staffEmail.value.trim(),password:staffPassword.value}
+      });
+      staffToken = result.access_token;
+      await checkStaff();
+    }
+    await loadStaffRequests();
+    authForm.reset();
+    setView(true);
+  } catch {
+    if (!setupPassword) staffToken = '';
+    authFeedback.textContent = 'Staff access could not be verified. Check your sign-in details or request a new link.';
+  } finally {
+    button.disabled = false;
+  }
+});
+byId('staff-reset').onclick = async () => {
+  if (!staffEmail.reportValidity()) return;
+  try {
+    await salonApi('/auth/v1/recover?redirect_to=' + encodeURIComponent(location.origin + location.pathname), {
+      method:'POST', body:{email:staffEmail.value.trim()}
+    });
+    authFeedback.textContent = 'If this staff account is registered, a reset email will arrive shortly.';
+  } catch {
+    authFeedback.textContent = 'The reset request failed. Please try again later.';
+  }
+};
+byId('staff-signout').onclick = async () => {
+  if (staffToken) await salonApi('/auth/v1/logout', {method:'POST',staff:true}).catch(() => {});
+  staffToken = '';
+  requests = [];
+  byId('requests').replaceChildren();
+  setView(true);
+};
+['search','branch-filter','status-filter'].forEach(id => byId(id).addEventListener('input',render));
+byId('date').min = indiaDate.format(new Date());
+const appointmentDate = new Intl.DateTimeFormat('en-IN', {
+  dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata'
+});
+const bookingLink = byId('booking-whatsapp');
+const whatsappFallback = byId('whatsapp-fallback');
+const bookingMessage = byId('booking-message');
+function whatsAppLink(branch, message) {
+  return 'https://wa.me/' + branchContacts[branch] + '?text=' + encodeURIComponent(message);
+}
+
+function displayPhone(branch) {
+  const number = branchContacts[branch];
+  return '+' + number.slice(0, 2) + ' ' + number.slice(2, 7) + ' ' + number.slice(7);
+}
+
+for (const branch of Object.keys(branchContacts)) {
+  byId('chat-' + branch.toLowerCase()).href = whatsAppLink(branch, 'Hello Hera’s Glam ' + branch + ', I’d like to enquire about an appointment.');
+  byId('number-' + branch.toLowerCase()).textContent = displayPhone(branch);
+}
+
+byId('copy-booking').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(bookingMessage.value);
+    byId('copy-feedback').textContent = 'Message copied.';
+  } catch {
+    bookingMessage.hidden = false;
+    bookingMessage.focus();
+    bookingMessage.select();
+    byId('copy-feedback').textContent = 'Copy the selected text and paste it into WhatsApp.';
+  }
+});
+
+function resetPreparedBooking() {
+  bookingLink.hidden = true;
+  bookingLink.removeAttribute('href');
+  whatsappFallback.hidden = true;
+  bookingMessage.hidden = true;
+  bookingMessage.value = '';
+  byId('copy-feedback').textContent = '';
+  byId('feedback').textContent = '';
+}
+form.addEventListener('input', resetPreparedBooking);
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (submitting) return;
+  if (!basket.size) {
+    byId('feedback').textContent = 'Add at least one service to the basket.';
+    pickerSearch.focus();
+    return;
+  }
+  const item = Object.fromEntries(new FormData(form));
+  const services = [...basket];
+  item.service = services.join('\n');
+  item.name = item.name.trim();
+  const when = new Date(item.date + 'T' + item.time + '+05:30');
+  if (!item.name || !Number.isFinite(when.getTime()) || when <= new Date()) {
+    byId('feedback').textContent = 'Enter your name and choose a future date and time.';
+    return;
+  }
+  const message = [
+    'Hello Hera’s Glam ' + item.branch + ', I’d like to request an appointment.',
+    'Services:',
+    ...services.map(name => '• ' + name),
+    'Preferred date and time: ' + appointmentDate.format(when) + ' IST',
+    'Name: ' + item.name,
+    'Mobile: +91 ' + item.phone,
+    'Please confirm availability and final prices.'
+  ].join('\n');
+  const button = byId('prepare-booking');
+  const fields = byId('booking-fields');
+  submitting = true;
+  fields.disabled = true;
+  button.disabled = true;
+  let stored = true;
+  try {
+    await salonApi('/rest/v1/salon_requests', {method:'POST', body:{...item,id:crypto.randomUUID()}, prefer:'return=minimal'});
+  } catch {
+    stored = false;
+  } finally {
+    submitting = false;
+    fields.disabled = false;
+    button.disabled = false;
+  }
+  bookingLink.href = whatsAppLink(item.branch, message);
+  bookingLink.textContent = 'Open ' + item.branch + ' WhatsApp';
+  bookingLink.hidden = false;
+  byId('feedback').textContent = stored ? 'Request saved. You can also send the details to the salon on WhatsApp.' : 'The dashboard could not receive this request. Open WhatsApp and tap Send to contact the salon.';
+  if (stored) {
+    form.reset();
+    basket.clear();
+    refreshBookingServices();
+  }
+  bookingMessage.value = message;
+  bookingMessage.hidden = true;
+  byId('copy-feedback').textContent = '';
+  byId('whatsapp-copy-instructions').textContent = 'If WhatsApp doesn’t open, copy your message and send it to ' + displayPhone(item.branch) + '.';
+  whatsappFallback.hidden = false;
+  bookingLink.focus();
+});
+</script>
+</html>
