@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Book ladies’ salon and bridal makeup services at Hera’s Glam Makeup Studio.">
+<link rel="canonical" href="https://www.herasglam.co.in/booking/">
 <title>Hera’s Glam | Book a visit</title>
 <style>
 :root{color-scheme:light;--ink:#301a24;--muted:#6d525c;--rose:#833851;--paper:#fffaf7;--line:#e6d0d7}
@@ -560,6 +561,20 @@ const appointmentDate = new Intl.DateTimeFormat('en-IN', {
   dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata'
 });
 const bookingLink = byId('booking-whatsapp');
+function trackSalon(action) {
+  if (typeof window.gtag === 'function') window.gtag('event',action);
+}
+if (!location.hash && !location.search && !navigator.globalPrivacyControl) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){window.dataLayer.push(arguments)};
+  window.gtag('js',new Date());
+  window.gtag('config','G-8MG2YZHDR5',{page_location:'https://www.herasglam.co.in/booking/',allow_google_signals:false});
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-8MG2YZHDR5';
+  document.head.append(tag);
+  bookingLink.addEventListener('click',()=>trackSalon('booking_whatsapp_click'));
+}
 const whatsappFallback = byId('whatsapp-fallback');
 const bookingMessage = byId('booking-message');
 function whatsAppLink(branch, message) {
@@ -639,11 +654,16 @@ form.addEventListener('submit', async event => {
     fields.disabled = false;
     button.disabled = false;
   }
-  bookingLink.href = whatsAppLink(item.branch, message);
+  bookingLink.href = '#booking-whatsapp';
+  bookingLink.onclick = event => {
+    event.preventDefault();
+    window.open(whatsAppLink(item.branch, message),'_blank','noopener,noreferrer');
+  };
   bookingLink.textContent = 'Open ' + item.branch + ' WhatsApp';
   bookingLink.hidden = false;
   byId('feedback').textContent = stored ? 'Request saved. You can also send the details to the salon on WhatsApp.' : 'The dashboard could not receive this request. Open WhatsApp and tap Send to contact the salon.';
   if (stored) {
+    trackSalon('booking_request_saved');
     form.reset();
     basket.clear();
     refreshBookingServices();
